@@ -57,13 +57,13 @@ jobs:
           persist-credentials: false
 
       - if: steps.keep.outputs.skip != 'true'
-        uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           install_args: terraform
 
       # 消す専用のロールを引き受ける。ARN は Environment のシークレットに入れてある
       - if: steps.keep.outputs.skip != 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_REAPER_ROLE_ARN }}
           role-session-name: staging-reaper-${{ github.run_id }}
