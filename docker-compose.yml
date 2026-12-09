@@ -10,7 +10,7 @@ x-sqs-env: &sqs-env
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
