@@ -49,7 +49,7 @@ jobs:
 
       # デプロイ用のロールを引き受ける。ロールの ARN は、リポジトリのシークレットに入れてある
       # （アカウント ID をリポジトリに書かないため。ログでもアカウント ID を *** で隠す）
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: cd-staging-${{ github.run_id }}
@@ -57,7 +57,7 @@ jobs:
           mask-aws-account-id: true
 
       - id: ecr
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
 
       # ECR のタグは上書きできない（IMMUTABLE）。やり直したときに、もうあるイメージは作らない
       - name: もう押し上げたイメージを調べる
